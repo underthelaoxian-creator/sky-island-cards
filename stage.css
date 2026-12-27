@@ -1,0 +1,182 @@
+/* The viewport owns scaling. Dialogs and hover previews stay in screen coordinates. */
+html,body,body:has(main.titleScreen){margin:0;width:100%;height:100%;min-height:0;max-width:none;overflow:hidden;overscroll-behavior:none}
+body{background:#101e33 url(ui_slate.webp) center/24em}
+#viewport{position:fixed;inset:0;overflow:clip;display:grid;grid-template:100% / 100%;place-items:center}
+main[data-shape]{width:var(--canvas-width);min-height:var(--canvas-height);height:max-content;transform:scale(var(--zoom,1));transform-origin:center;position:relative;background:linear-gradient(#12244318,#0b26433b),url(sky.webp) center/cover;box-shadow:0 0 28px #061a36b0;font-size:16px;line-height:1.33;--u:14.4px}
+main[data-shape] header{display:flex;align-items:center;justify-content:space-between;padding:.55em .9em;min-height:4.4em;gap:.32em}
+main[data-shape] header button{font-size:.94em;white-space:nowrap;padding:.38em .6em;min-height:2.6em}
+main[data-shape] .desk{display:grid;gap:.55em;align-items:center;padding:0 .65em 0 0;grid-template-columns:47.5% minmax(0,1fr)}
+main[data-shape] .desk .map{max-width:none;min-height:0;width:100%;margin:0;aspect-ratio:820/660}
+main[data-shape] .board{display:grid;grid-template-columns:minmax(0,46fr) minmax(0,54fr);grid-template-rows:auto auto auto;min-height:0;padding:.45em 0;gap:.4em}
+main[data-shape] .board>div{padding:.5em .64em;min-width:0}
+main[data-shape] .board .actions{max-height:none;overflow:visible}
+main[data-shape] .actions .row{margin:.32em 0}
+main[data-shape] .actions .row button{padding:.32em}
+main[data-shape] .orders{margin:.38em 0}
+main[data-shape] .board table{font-size:.95em}
+main[data-shape] .board :is(td,th){padding:.32em .1em}
+main[data-shape] .board .stats{font-size:.9em;flex-wrap:nowrap}
+main[data-shape] .board .spread{gap:.2em}
+main[data-shape] .board .spread button{padding:.2em .42em;min-height:1.85em}
+main[data-shape] .board .rewardRails{grid-template-columns:5.8em minmax(0,1fr) 4.2em;gap:.3em}
+main[data-shape] .rewardRails>*{grid-area:auto}
+main[data-shape] .railTitle small{display:block;margin:0}
+main[data-shape] .railStop span{font-size:13px}
+main[data-shape] .railStop b{width:1.85em;height:1.85em}
+main[data-shape] .foot{grid-template-columns:minmax(0,64fr) repeat(2,minmax(0,18fr));gap:.55em;padding:.45em .55em}
+main[data-shape] .hand{grid-column:auto}
+main[data-shape] .hand .card{flex-basis:13.55%}
+main[data-shape] .hand .tools{font-size:.875em;justify-content:space-between}
+main[data-shape] .hand .cards{min-height:12.3em;overflow-y:hidden;scrollbar-width:thin}
+main[data-shape] .ability{height:15.9em;max-height:none;overflow:auto}
+main[data-shape] .ability>h3{position:static;display:inline-block;font-size:.9em}
+main[data-shape] .ability>button{width:auto;float:right;font-size:.86em;padding-inline:.45em;margin:0}
+main[data-shape] .abilityRow{clear:both;display:flex;align-items:center;gap:.22em}
+main[data-shape] .abilityRow .compact{min-width:0;flex:1}
+main[data-shape] .abilityRow .gold{width:auto;padding:.25em;font-size:.85em}
+main[data-shape] .abilityRow small{font-size:.89em}
+main[data-shape] .openingDesk{align-items:stretch}
+main[data-shape] .opening{margin:.55em 0;padding:.9em 1.1em}
+main[data-shape] .opening .cards{grid-template-columns:repeat(4,minmax(0,1fr));margin:.65em 0;gap:.52em}
+main[data-shape] .opening .cards .card{width:100%;max-width:10.2em;justify-self:center}
+main[data-shape] .openingDesk .info{margin:.45em 2%;padding:.6em .8em}
+main[data-shape] .openingDesk .orders .ico{display:inline-block;margin:0 .4em 0 0}
+main[data-shape] .opening .bottom{padding-top:.4em}
+main[data-shape] .arena{min-height:0;padding:.7em 1.45%}
+main[data-shape] .arena .headline{margin:.15em 0 .58em}
+main[data-shape] .podium{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:.62em}
+main[data-shape] .podium button{padding:.62em .75em}
+main[data-shape] .podium span+span{margin-top:.4em}
+main[data-shape] .front,main[data-shape] .finish{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:.75em}
+main[data-shape] .finish{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr)}
+main[data-shape] .deploy .front{grid-template-columns:minmax(0,1.85fr) minmax(0,1fr)}
+main[data-shape] .front section,main[data-shape] .finish{padding:.95em}
+main[data-shape] .roster{grid-template-columns:repeat(5,minmax(0,1fr));--height:19.7em}
+main[data-shape] .roster.expanded{--height:16.2em}
+main[data-shape] .roster.expanded .card{max-width:8.1em}
+main[data-shape] .roster .card{max-width:9.6em}
+main[data-shape] .responseList{max-height:12em}
+main[data-shape] .reportRow{padding:.67em}
+main[data-shape] .reportRow small{margin-top:.28em}
+main[data-shape] .arena .row{margin:.55em 0}
+main[data-shape] .arena .dark>.row{margin-top:auto}
+main[data-shape] .pickGrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+main[data-shape] .pickItem:not(.plainChoice){grid-template-columns:32% 1fr}
+main[data-shape] .pickGrid.few .pickItem:not(.plainChoice){grid-template-columns:1fr;text-align:center}
+main[data-shape] .pickGrid.few .pickArt{width:11em}
+main[data-shape] :is(.hand,.ability,.actions,.map):focus{outline-offset:-3px}
+main[data-shape=square]{font-size:15px}
+main[data-shape=square] .desk{grid-template-columns:42% minmax(0,1fr)}
+main[data-shape=square] .board{font-size:14px}
+main[data-shape=square] .foot{grid-template-columns:1fr 1fr}
+main[data-shape=square] .hand{grid-column:1/-1}
+main[data-shape=square] .ability{height:9.6em}
+main[data-shape=square] .openingDesk{align-items:center}
+main[data-shape=square] .roster{grid-template-columns:repeat(4,minmax(0,1fr))}
+main[data-shape=square] .deploy .front{grid-template-columns:1.45fr 1fr}
+main[data-shape=tall]{font-size:17px}
+main[data-shape=tall] header{display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
+main[data-shape=tall] header button{padding:.25em;white-space:normal}
+main[data-shape=tall] .desk{grid-template-columns:100%;gap:.15em;padding:.4em}
+main[data-shape=tall] .desk:not(.openingDesk)>.map{width:61%;justify-self:center}
+main[data-shape=tall] .openingDesk>div:first-child{display:grid;grid-template-columns:53% 47%;align-items:center}
+main[data-shape=tall] .openingDesk .map{grid-row:span 2}
+main[data-shape=tall] .openingDesk .info{font-size:.89em}
+main[data-shape=tall] .foot{grid-template-columns:1fr 1fr}
+main[data-shape=tall] .hand{grid-column:1/-1}
+main[data-shape=tall] .hand .card{flex-basis:16%}
+main[data-shape=tall] .hand .cards{min-height:10em}
+main[data-shape=tall] .ability{height:8.5em}
+main[data-shape=tall] .podium{grid-template-columns:1fr 1fr}
+main[data-shape=tall] :is(.front,.finish){grid-template-columns:100%}
+main[data-shape=tall] .deploy .front{grid-template-columns:100%}
+main[data-shape=tall] .pickGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+main[data-shape=tall] .pickGrid.few .pickItem:not(.plainChoice){grid-template-columns:34% 1fr;text-align:left}
+main[data-shape=tall] .pickGrid.few .pickArt{width:100%}
+main[data-shape=tall] .finalPair{display:flex;justify-content:center}
+main[data-shape=tall] .finalPair .card{width:9em}
+main[data-shape=tall] .roster{grid-template-columns:repeat(4,minmax(0,1fr))}
+#viewport:has(.titleScreen)~#wait{display:none}
+.groupItem:not([hidden]){display:contents}
+.groupItem[hidden]{display:none}
+.groupPager{display:flex;justify-content:center;gap:.6em;align-items:center;font-size:.88em;clear:both}
+main[data-shape] .groupPager button{width:2.7em;min-height:1.85em;height:auto;margin:0;padding:.12em}
+main[data-shape] .board .troops,main[data-shape] .roster,main[data-shape] .roster.expanded{max-height:none;overflow:visible}
+main[data-shape] .roster{grid-template-columns:repeat(5,minmax(0,1fr))}
+main[data-shape] .foot .ability{height:auto;overflow:visible}
+main[data-shape] .abilityRow .compact img{height:3em;width:2.2em}
+main[data-shape] .abilityRow{font-size:.93em;margin:.17em 0}
+main[data-shape] .abilityRow button{margin:0}
+main[data-shape] .ability .groupPager{margin-top:.35em}
+main[data-shape]:not([data-shape=wide]) .abilityRow{font-size:.92em}
+main[data-shape]:not([data-shape=wide]) .abilityRow .compact img{height:2.35em;width:1.8em}
+main[data-shape]:not([data-shape=wide]) .abilityRow .compact br{display:none}
+main[data-shape]:not([data-shape=wide]) .abilityRow .compact small{display:inline;margin-left:.4em}
+main[data-shape] .board .troops .groupItem>button{width:100%}
+main[data-shape] .ability .empty{clear:both}
+.quickRank{display:none}
+main[data-shape][data-compact=true]{font-size:15px;--u:9.35px}
+main[data-compact=true] header{flex-wrap:wrap;justify-content:center;min-height:0;padding:.28em;gap:.22em}
+main[data-compact=true] header button{font-size:14px;padding:.22em .39em;min-height:2em}
+main[data-compact=true]:not([data-shape=tall]) .desk{grid-template-columns:41% minmax(0,1fr);padding-right:.3em;gap:.25em}
+main[data-compact=true] .desk:not(.openingDesk)>.board{display:grid;min-height:0;gap:.23em;padding:.18em 0;grid-template-columns:46fr 54fr;grid-template-rows:auto auto 1fr;font-size:14px}
+main[data-compact=true] .board>div{padding:.3em .44em}
+main[data-compact=true] .board>.paper:nth-child(2),
+main[data-compact=true] .board>.dark:not(.actions)>:not(.spread),
+main[data-compact=true] .board>.dark:not(.actions) b{display:none}
+main[data-compact=true] .board .quickRank{display:grid;padding:0}
+main[data-compact=true] .board .actions{grid-column:2;grid-row:3}
+main[data-compact=true] .board>.dark:not(.actions) button{width:100%}
+main[data-compact=true] .board .rewardRails{grid-column:1/-1;grid-template-columns:5em minmax(0,1fr) 3.6em}
+main[data-compact=true] .board .stats{font-size:13px;flex-wrap:wrap;gap:.35em}
+main[data-compact=true] .board .orders button{height:auto;min-height:3em;padding:.2em}
+main[data-compact=true] .foot{grid-template-columns:minmax(0,1fr) 10em;gap:.25em;padding:.2em;margin:0}
+main[data-compact=true] .foot .hand{grid-area:1/1/3/2;min-width:0}
+main[data-compact=true] .hand .card{flex-basis:111px}
+main[data-compact=true] .hand .cards{min-height:0;padding:.35em}
+main[data-compact=true] .foot .ability{display:grid;align-content:center;text-align:center;padding:.24em;gap:.25em}
+main[data-compact=true] .foot .ability>:not(h3,button){display:none}
+main[data-compact=true] .foot .ability button{font-size:15px}
+main[data-compact=true] .opening{padding:.5em;margin:.2em 0}
+main[data-compact=true] .opening .cards{margin:.3em 0;gap:.28em}
+main[data-compact=true] .opening .cards .card{max-width:120px}
+main[data-compact=true] .openingDesk .info{margin:.16em;padding:.32em}
+main[data-compact=true] :is(.opening,.arena,.board) p{margin:.25em 0}
+main[data-compact=true] .arena :is(section,.finish,.reportRow,.podium button){padding:.4em}
+main[data-compact=true] .arena{padding:.35em}
+main[data-compact=true][data-shape=tall] .openingDesk .map{width:57%;margin:auto}
+main[data-compact=true][data-shape=tall] .foot{grid-template-columns:1fr 1fr}
+main[data-compact=true][data-shape=tall] .foot .hand{grid-area:1/1/2/3}
+main[data-compact=true][data-shape=tall] .foot .ability{display:flex;align-items:center;justify-content:space-evenly}
+main[data-shape] header.coach{background:linear-gradient(110deg,#192e50,#143b50);color:#fff5db;border-bottom:2px solid #dca857;min-height:3.7em;gap:.65em}
+.coach b{color:#ffda78;white-space:nowrap}
+.coach span{flex:1 1 17em;line-height:1.45;text-align:left}
+main:has(.coach) [data-c=auto]{display:none}
+@media(max-width:620px){main[data-shape] header.coach span{order:3;flex-basis:100%}}
+
+.standings .spread b::before,.standings th:not(:first-child)::before,.railTitle::before,.railStop.marked span::before{
+ content:"";display:inline-block;vertical-align:-.18em;width:1.22em;height:1.22em;margin-right:.14em;background:var(--symbol) center/contain no-repeat
+}
+.standings .spread b{--symbol:url(flag.svg)}
+.standings th:nth-child(2){--symbol:url(life.svg)}
+.standings th:nth-child(3){--symbol:url(sword.svg)}
+.standings th:nth-child(4){--symbol:url(crown.svg)}
+.standings th:nth-child(5),.railTitle{--symbol:url(medal.svg)}
+.railTitle:first-child{--symbol:url(bud.svg)}
+.reward-gold,.reward-5{--symbol:url(coin.svg)}
+.reward-1{--symbol:url(decree.svg)}
+.reward-3{--symbol:url(探索.svg)}
+.reward-7{--symbol:url(magic.svg)}
+.standings th{white-space:nowrap}
+.standings th:not(:first-child)::before{width:1em;height:1em}
+main[data-compact=true] .railTitle::before{width:1em;height:1em}
+main[data-compact=true] .railStop.marked span::before{width:1em;height:1em}
+main.titleScreen [data-music]{position:absolute;top:4vmin;right:4vmin;border-radius:50%;width:2.3em;height:2.3em;font-size:clamp(16px,2vw,26px);padding:0;color:#ffe8a9;border:1px solid #ffe8a9;background:#102541da}
+main[data-shape] header [data-music]{min-width:2em;padding-inline:.25em}
+[data-music][aria-pressed=false]{opacity:.72}
+main[data-compact=true] .railStop.reward-gold span{font-size:12px}
+main[data-shape] .railStop.reward-7 span{position:relative;right:.15em}
+.scoreLine{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.25em 1.45em;padding:.26em .4em;background:linear-gradient(90deg,#102640ca,#183550,#102640ca);color:#fff7de;border-block:1px solid #d2aa6788;font-size:1em;font-variant-numeric:tabular-nums}
+.scoreLine :is(b,strong){color:#ffdc84}
+.scoreLine .ico{width:1.23em;height:1.23em;vertical-align:-.23em;margin-right:.25em}
+main[data-compact=true] .scoreLine{font-size:14px;padding:.15em}

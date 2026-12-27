@@ -1,0 +1,35 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>浮空岛上动物牌 · 王选争夺赛</title><link rel="icon" href="star.svg"><link rel="stylesheet" href="desk.css"><link rel="stylesheet" href="desktop.css?v=24"><link rel="stylesheet" href="stage.css?v=24"><link rel="preload" as="image" href="kingdom-title.webp">
+<body><aside id="hovercard" hidden></aside><div id="notice" role="status"></div><aside id=gains aria-live=polite></aside><div id="viewport"><main></main></div><dialog aria-labelledby="panelTitle"><button id="close" title="关闭窗口 · Esc">关闭 ×</button><div id="detail"></div></dialog>
+<div id="wait">正在准备浮空岛…</div>
+<script>
+let elapsed=0,stage='正在读取卡册',failed=false
+let progress=''
+function assetProgress(n,total){
+ progress=n===total?'':'正在准备游戏资源　'+n+' / '+total
+ elapsed=0
+ const label=document.querySelector('#loadingText')
+ if(label&&!failed)label.textContent=progress||'正在完成准备…'
+}
+function bootStatus(s){stage=s;elapsed=0}
+function bootError(s){
+ if(failed)return
+ failed=true
+ clearInterval(tick)
+ document.querySelector('#wait').hidden=true
+ const box=document.body.appendChild(document.createElement('div'))
+ box.style.cssText='position:fixed;z-index:9999;bottom:8%;left:10%;width:80%;text-align:center;color:white;background:#15293e;padding:14px;border-radius:10px;font:16px sans-serif;white-space:normal'
+ box.textContent=String(s).slice(0,110)+'　'
+ const b=document.createElement('button')
+ b.textContent='重新加载'
+ b.onclick=()=>location.reload()
+ box.append(b)
+}
+const tick=setInterval(()=>{
+ if(document.querySelector('main nav')||document.querySelector('main:not(.titleScreen) > *'))return clearInterval(tick)
+ const label=document.querySelector('#loadingText')||document.querySelector('#wait')
+ elapsed++
+ label.textContent=progress||stage+' · '+elapsed+' 秒'
+ if(elapsed>=105)bootError('加载超时，请检查网络后重试')
+},1000)
+import('./play.js?v=29').catch(e=>bootError(e.message))
+</script></body></html>

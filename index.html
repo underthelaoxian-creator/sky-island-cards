@@ -3,13 +3,6 @@
 <div id="wait">正在准备浮空岛…</div>
 <script>
 let elapsed=0,stage='正在读取卡册',failed=false
-let progress=''
-function assetProgress(n,total){
- progress=n===total?'':'正在准备游戏资源　'+n+' / '+total
- elapsed=0
- const label=document.querySelector('#loadingText')
- if(label&&!failed)label.textContent=progress||'正在完成准备…'
-}
 function bootStatus(s){stage=s;elapsed=0}
 function bootError(s){
  if(failed)return
@@ -28,8 +21,8 @@ const tick=setInterval(()=>{
  if(document.querySelector('main nav')||document.querySelector('main:not(.titleScreen) > *'))return clearInterval(tick)
  const label=document.querySelector('#loadingText')||document.querySelector('#wait')
  elapsed++
- label.textContent=progress||stage+' · '+elapsed+' 秒'
+ label.textContent=stage+' · '+elapsed+' 秒'
  if(elapsed>=105)bootError('加载超时，请检查网络后重试')
 },1000)
-import('./play.js?v=29').catch(e=>bootError(e.message))
+import('./play.js?v=33').catch(e=>bootError(e.message))
 </script></body></html>

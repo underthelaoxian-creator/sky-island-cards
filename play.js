@@ -1,5 +1,4 @@
-import {asset,preload} from './preload.js?v=29'
-let assetsReady=typeof Image==='undefined'
+import {asset} from './preload.js?v=29'
 import {goal,orderInfo,chapters,lessonStep,questions,advanced,practiceGoal} from './tutorial.js?v=24'
 let lesson=null
 import {mountStage} from './stage.js?v=20'
@@ -439,7 +438,7 @@ function handleLesson(command,op,i){
 }
 const musicToggle='<button type="button" data-music aria-label="背景音乐" title="背景音乐">♫</button>'
 function titleScreen(){
- const ready=!!v&&assetsReady,started=canResume()
+ const ready=!!v,started=canResume()
  main.className='titleScreen'
  fitStage()
  lastScreen='Title'
@@ -1187,14 +1186,7 @@ document.addEventListener('drop',e=>{
 })
 document.addEventListener('click',e=>click(e.target.closest('[data-c]')?.dataset.c))
 titleScreen()
-if(!assetsReady){
- preload((count,total)=>globalThis.assetProgress?.(count,total))
- .then(async()=>{
-  await import('./music.js?v=29')
-  assetsReady=true
-  if(atTitle&&v)titleScreen()
- }).catch(e=>globalThis.bootError(e.message))
-}
+if(typeof Image!=='undefined') import('./music.js?v=29').catch(()=>{})
 try{
  deck=await (await fetch('cards.json',{signal:AbortSignal.timeout(15000)})).json()
  let saved,raw
